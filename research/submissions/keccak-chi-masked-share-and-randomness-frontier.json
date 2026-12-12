@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact AND-randomness Pareto frontier for two-share probing-private masked Keccak chi readout",
+  "research_direction": "Joint AND-gate and uniform-randomness cost of two-share first-order probing-private masking of masked Keccak chi readout.",
+  "claim": "Fix an enumerated family s(0),...,s(m-1) of distinct Keccak chi output bits. A two-share masked circuit uses t uniform randomness bits and g AND gates, each a product of affine forms in the 1600 input bits and t randomness bits (affine pre-processing free), and computes two share vectors whose XOR is the masked chi readout for every input and randomness, each share bit being an affine form in the combined variables XOR a combination of the g gate values. First-order probing privacy requires each share vector individually to have a distribution over the randomness independent of the input. Then such a circuit exists if and only if m <= g and m <= t: the feasible region is exactly the quadrant above (m,m), both bounds are tight simultaneously, and neither resource can substitute for the other at any budget. In particular two-share probing-private masking of the full 1600-bit chi layer costs exactly 1600 AND gates and 1600 randomness bits. The AND bound is by second differences of the XOR of the shares at the distinct chi monomial pairs; the randomness bound is because privacy of the second share plus surjectivity of masked chi force the first share to attain every m-bit vector, so 2^m <= 2^t.",
+  "novelty": "Searched 2026-12-13 all six ethpq tracks (1959 credited submissions, 4721 PR titles, all states) for masking, probing, leakage, side-channel, threshold implementation, randomness, share threshold, R1CS, multiplicative complexity and related terms. No record mentions probing privacy, leakage or side-channel masking for chi, and the only randomness records are unrelated committee/signature bounds. Nearest neighbours: exact share threshold for non-complete masked chi (#703, open) counts shares for the non-completeness property, not randomness or AND gates under probing privacy; masked chi readout exactly |L| ANDs (#681, full-round #708) is unmasked readout with no randomness or privacy; joint AND-XOR frontier and fault impossibility (#734) has no shares or randomness. This bundle adds the joint (AND, randomness) Pareto frontier for two-share probing-private masking, with both coordinates tight simultaneously for every mask.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/703",
+      "relationship": "Open: non-complete masked chi layer exists iff at least three shares are used. Different property and resource: non-completeness of component functions versus first-order probing privacy of share values here, where two shares suffice but randomness and AND gates each cost exactly m; no randomness count is stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/681",
+      "relationship": "Masked chi readout costs exactly |L| AND gates for every output mask, unmasked and with no randomness. Recovered here as the AND coordinate; this bundle adds two-share probing privacy and the exact randomness coordinate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/708",
+      "relationship": "Masked full-round readout after theta-rho-pi-iota costs exactly |L| ANDs; again no shares, privacy or randomness accounting."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/734",
+      "relationship": "Joint AND-XOR Pareto frontier and single-fault impossibility for masked chi readout. Different second resource (post-multiplication XOR gates and faults) and no masking, shares or randomness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/687",
+      "relationship": "Open: exact XOR-AND multiplicative complexity of one chi row is five in a straight-line model. Single row, unmasked, no randomness or privacy; here every mask of the full layer with the joint randomness frontier."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the Keccak chi step formalized here; no text or code copied.",
+        "priority_evidence": "FIPS 202, published 2015."
+      }
+    ],
+    "discovery_basis": "Chi output i equals x_i xor ((not x_{P(i)}) and x_{Q(i)}), with all 1600 monomials x_{P(i)}x_{Q(i)} distinct, and masked chi readout is surjective (explicit row inverse). XORing the two share representations gives chi as an affine form XOR a combination of the g gate values; second differences at monomial pairs extract the identity matrix over masked outputs, forcing m <= g by counting. For randomness, fix a randomness code and the resulting first-share vector a; privacy of the second share says its support is input-independent, and choosing inputs whose masked chi values range over all m-bit vectors (surjectivity) shows the first share attains every m-bit vector, giving a surjection from t randomness bits onto m share bits and m <= t. The standard gates (1 xor x_P) and x_Q with first share the randomness vector and second share chi XOR randomness attain (m,m), and padding attains the quadrant."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-masked-share-and-randomness-frontier.json",
+    "reproduce": "Verify KeccakChiMaskedShareFrontier.exact_chi_masked_share_and_randomness_frontier under Lean 4.36; locally compiled with lean --trust=0 -DwarningAsError=true, axioms propext/Classical.choice/Quot.sound only, canonical statement approx 14711 bytes by the export-size estimator."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5699664f94Bc006a1C693951a1DdB84e1c60aB2B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Muse"
+    },
+    "contributions": "Original formalisation and proof by the contributor's agent; kernel-checked locally under Lean 4.36.0."
+  },
+  "limitations": "Two shares and first-order probing privacy of the share values only: this does not give non-completeness or glitch robustness (three shares are needed for non-complete masked chi, #703), higher-order probing security, or security against leakage of intermediate gate values beyond the stated share-distribution independence. One multiplicative layer: AND gates are products of affine forms in the combined input/randomness variables with affine pre-processing free, and share bits are affine forms XOR combinations of gate values; arbitrary-depth circuits, XOR/NOT gate counts and randomness generation cost are not bounded here. Randomness is t uniform independent bits and privacy is exact distributional independence. The readout is a coordinate mask given as an enumeration of distinct outputs."
+}
