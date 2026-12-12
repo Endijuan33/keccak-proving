@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact integral cube law of the full Keccak-f[1600] chi layer: 3-cubes vanish, 2-cube spectrum 154/270/300/180/90/30",
+  "research_direction": "Integral cryptanalysis of the only nonlinear Keccak step at full-layer scale: exact 2-cube constants and vanishing 3-cubes over 320 chi rows.",
+  "claim": "For the FIPS 202 chi layer over all 320 rows (each row the five bits over x, chiRow y_i = x_i xor ((not x_{i+1}) and x_{i+2})), the XOR sum (integral) over any 2-cube {X, X xor U, X xor V, X xor U xor V} of full states is, row by row, the constant second derivative B(U_r,V_r) independent of the base point X, where B(u,v)_i = u_{i+1}v_{i+2} xor v_{i+1}u_{i+2} (indices mod 5). The XOR sum over any 3-cube (directions U,V,W, the XOR of its two opposite 2-cube faces) is exactly zero in every row, and this threshold is sharp: 2-cubes can be nonzero in all 320 rows at once. A row second derivative B(u,v) vanishes iff every pair of cyclically consecutive columns (u_i,v_i), (u_{i+1},v_{i+1}) of the direction pair is linearly dependent over GF(2) (determinant u_i v_{i+1} xor v_i u_{i+1} = 0). Over the 1024 row direction pairs, the Hamming weight of B(u,v) has exact spectrum 154, 270, 300, 180, 90, 30 for weights 0,1,2,3,4,5. Hence the total weight of the layer second derivative over the 320 rows is at most 1600, with equality iff every row pair is extremal (weight 5, 30 of 1024 pairs), and it is zero iff every row satisfies the consecutive-column criterion; zero occurs even when in every row both directions are nonzero and distinct.",
+  "novelty": "Searched 2026-12-12 keccak-proving (681 PR titles, all states, and 267 credited submission filenames) for integral/division/derivative/balanced/cube/affine-subspace/zero-sum/ANF/annihilator terms: integral, division, derivative and balanced have zero hits. Cube hits are finite-difference degree witnesses (#671), chi order/cycle census (#620) and AND-gate certificates (#521, #426); affine-subspace trails (#555) and zero-sum partitions (#541) concern multi-round trails/partitions, not the chi layer cube sums. No record states the exact 2-cube constant B(u,v), the vanishing of all chi-layer 3-cubes with sharpness at dimension 2, the consecutive-column dependence criterion for B(u,v)=0, the weight spectrum 154/270/300/180/90/30, or the 1600 total-weight extremal characterization. This is the integral/division-property side of chi, distinct from the differential (#649), Walsh (#678) and boomerang laws.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/504",
+      "relationship": "Single-row ANF, nonlinearity and differential profile (degree 2). Degree 2 suggests cube vanishing but #504 states no cube/integral sum, no second-derivative constant or column criterion, no spectrum, and no full-layer law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/555",
+      "relationship": "Affine subspace trails of codimension at most three collapse across Keccak rounds; a multi-round trail statement, not the exact chi-layer 2-cube/3-cube integral law or its spectrum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/541",
+      "relationship": "Full-round zero-sum partitions on row-clustered cuts; partitions of the full permutation, complementary to the per-layer cube sums proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/664",
+      "relationship": "Exact algebraic immunity 2 of every chi row component; annihilator property of components, distinct from integral/cube sums of the layer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/671",
+      "relationship": "Finite-difference cube witnesses for algebraic degree of 3- and 4-round Keccak; uses cubes as degree witnesses for full rounds, not the exact chi-layer integral law."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the Keccak chi step formalized here; no text or code copied.",
+        "priority_evidence": "FIPS 202, published 2015."
+      }
+    ],
+    "discovery_basis": "Computed in Python the row second derivative B(u,v) = chi(0) xor chi(u) xor chi(v) xor chi(u xor v) for all 1024 direction pairs: it equals the bilinear form with coordinates u_{i+1}v_{i+2} xor v_{i+1}u_{i+2}, vanishes for exactly 154 pairs (94 dependent pairs plus 60 with nonzero distinct directions), and has weight spectrum 154/270/300/180/90/30. Vanishing is equivalent to every pair of cyclically consecutive direction columns being GF(2)-dependent, since B(u,v)_{i-1} is that pair's determinant. The 3-cube sum is the XOR of two equal 2-cube constants, hence zero; rows are independent, giving the 320-row total-weight bound 1600 with both equality characterizations. Formalized the one-coordinate identity algebraically, the row criterion and spectrum by kernel decide over Bool 5-tuples, and the total-weight arguments by induction over the 320 rows."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-layer-integral-cube-law.json",
+    "reproduce": "Verify ChiIntegralLaw.exact_chi_layer_integral_law under Lean 4.36 Policy v7; locally compiled with lean --trust=0 -DwarningAsError=true, axioms propext/Classical.choice/Quot.sound only, canonical statement measured 17543 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5699664f94Bc006a1C693951a1DdB84e1c60aB2B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Muse"
+    },
+    "contributions": "Original computation, formalisation and proof by the contributor's agent; kernel-checked locally under Lean 4.36.0."
+  },
+  "limitations": "One chi layer only: no claim about integral trails through theta/rho/pi or multi-round division property. The 3-cube sum is formalized as the XOR of its two opposite 2-cube faces, which is the 8-point XOR sum. States are row functions indexed by Nat with only indices below 320 used in the total weight; the spectrum counts row direction pairs, and no closed-form list of the 30 extremal row pairs is stated beyond the weight-5 characterization."
+}
